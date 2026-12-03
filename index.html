@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kviz za pismeni test – Fina poslovnica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#7b3f9e;--p2:#c45c9b;--bg:#f6f2f9;--card:#fff;--tx:#241a2c;--mu:#6d6278;--ok:#1f8a4c;--okbg:#e5f6ec;--no:#c0392b;--nobg:#fbe9e7;--bd:#e4dbea;--warn:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
+header{background:linear-gradient(120deg,var(--p),var(--p2));color:#fff;padding:14px 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0002}
+.hwrap{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;margin-right:auto;cursor:pointer}
+.logo small{display:block;font-weight:600;font-size:.72rem;opacity:.85}
+nav button{background:#ffffff26;color:#fff;border:0;border-radius:999px;padding:7px 13px;font:600 .9rem Manrope,sans-serif;cursor:pointer}
+nav button.on,nav button:hover{background:#fff;color:var(--p)}
+main{max-width:900px;margin:auto;padding:18px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 2px 12px #7b3f9e14;margin-bottom:16px;border:1px solid var(--bd)}
+h1,h2,h3{margin:.2em 0 .5em}
+h1{font-size:1.5rem}h2{font-size:1.2rem}
+.btn{display:inline-block;background:var(--p);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:700 1rem Manrope,sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn.sec{background:#efe6f5;color:var(--p)}.btn.sm{padding:6px 11px;font-size:.85rem}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],textarea{width:100%;font:1rem Manrope,sans-serif;padding:10px 12px;border:2px solid var(--bd);border-radius:10px;background:#fff}
+input[type=text]:focus,textarea:focus{outline:0;border-color:var(--p)}
+textarea{min-height:110px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.topic{border:2px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer;background:#fff;text-align:left;font:600 .95rem Manrope,sans-serif;color:var(--tx)}
+.topic small{display:block;color:var(--mu);font-weight:400;margin-top:3px}
+.topic.on{border-color:var(--p);background:#f4ebfa}
+.muted{color:var(--mu)}.small{font-size:.85rem}
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.timer{font-weight:800;font-size:1.3rem;background:#fff;border:2px solid var(--p);color:var(--p);border-radius:10px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.timer.low{border-color:var(--no);color:var(--no);animation:bl 1s infinite}@keyframes bl{50%{opacity:.55}}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.dot{width:30px;height:30px;border-radius:8px;border:2px solid var(--bd);background:#fff;font:700 .8rem Manrope,sans-serif;cursor:pointer;color:var(--mu)}
+.dot.ans{background:#e9dcf3;border-color:#c9b0dc;color:var(--p)}.dot.cur{border-color:var(--p);box-shadow:0 0 0 2px #7b3f9e55}
+.dot.open{border-style:dashed}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#efe6f5;color:var(--p);margin-right:6px}
+.tag.t{background:#fff3dc;color:var(--warn)}
+.qtext{font-size:1.12rem;font-weight:700;margin:10px 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--bd);border-radius:12px;padding:11px 13px;margin-bottom:8px;cursor:pointer;background:#fff}
+.opt:hover{border-color:#c9b0dc}.opt.sel{border-color:var(--p);background:#f6eefb}
+.opt input{margin-top:4px;accent-color:var(--p);transform:scale(1.15)}
+.ord{display:flex;align-items:center;gap:8px;border:2px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:7px;background:#fff}
+.ord .n{font-weight:800;color:var(--p);width:22px;text-align:center}
+.ord .tx{flex:1}
+.ord button{border:0;background:#efe6f5;color:var(--p);border-radius:8px;width:34px;height:32px;font-size:1rem;cursor:pointer}
+.ord button:disabled{opacity:.3}
+.navq{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.score{font-size:2.6rem;font-weight:800;color:var(--p)}
+.bar{height:12px;background:#efe6f5;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--p),var(--p2))}
+.rv{border-left:5px solid var(--bd);padding:12px 14px;margin-bottom:10px;border-radius:10px;background:#fff;border:1px solid var(--bd);border-left-width:5px}
+.rv.ok{border-left-color:var(--ok)}.rv.no{border-left-color:var(--no)}
+.rv .h{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.badge{font-size:.78rem;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.no{background:var(--nobg);color:var(--no)}
+.li{padding:5px 9px;border-radius:8px;margin:3px 0;font-size:.95rem}
+.li.c{background:var(--okbg);color:#155f35;font-weight:600}.li.w{background:var(--nobg);color:#8e2a1f;text-decoration:line-through}
+.li.x{background:#fbe9e7;color:#8e2a1f}
+.ans{background:#f8f5fb;border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--bd)}
+th{color:var(--mu);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+tr.cl{cursor:pointer}tr.cl:hover{background:#f6eefb}
+.medal{font-size:1.1rem}
+select{font:600 .95rem Manrope,sans-serif;padding:8px 10px;border-radius:10px;border:2px solid var(--bd);background:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kw{display:inline-block;font-size:.78rem;padding:1px 7px;border-radius:99px;margin:2px 3px 0 0;background:#eee}
+.kw.y{background:var(--okbg);color:var(--ok)}
+.filters button{margin:0 6px 6px 0}
+footer{text-align:center;color:var(--mu);font-size:.8rem;padding:20px}
+@media(max-width:560px){main{padding:10px}.card{padding:15px}.logo{font-size:1rem}nav button{padding:6px 10px;font-size:.82rem}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="logo" onclick="go('home')">Kviz za pismeni test<small>Djelatnik/ca poslovnice Fine – vježba</small></div>
+  <nav><button data-v="home" onclick="go('home')">Kvizovi</button><button data-v="board" onclick="go('board')">Ljestvica</button><button data-v="bank" onclick="go('bank')">Baza pitanja</button></nav>
+</div></header>
+<main id="app"></main>
+<footer>Neslužbeni kviz za vježbu, napravljen iz javno dostupnih informacija s fina.hr (stanje 2. 12. 2026.). Rezultati se spremaju u ovom pregledniku.</footer>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
