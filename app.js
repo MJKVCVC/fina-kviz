@@ -1,7 +1,7 @@
 'use strict';
 const Q = window.QUESTIONS, T = window.TOPICS;
 const BYID = {}; Q.forEach(q => BYID[q.id] = q);
-const N_CLOSED = 25, N_OPEN = 5, DURATION = 15 * 60;
+const N_CLOSED = 25, N_OPEN = 5, DURATION = 40 * 60;
 const MIX = { S: 16, M: 6, O: 3 };
 const TYPE_LABEL = { S: 'Zaokruži jedan odgovor', M: 'Zaokruži sve točne odgovore', O: 'Poredaj ispravnim redoslijedom', T: 'Otvoreno pitanje – napiši odgovor' };
 const LS_ATT = 'finakviz_attempts_v1', LS_CUR = 'finakviz_current_v1', LS_NAME = 'finakviz_name';
@@ -98,7 +98,7 @@ function viewHome() {
   app.innerHTML = `
   <div class="card">
     <h1>Pripremi se za pismeni test 📝</h1>
-    <p class="muted">Svaki kviz ima <b>30 pitanja</b> i traje <b>15 minuta</b>: prvih 25 su zaokruživanje (jedan ili više točnih) i redoslijed, a zadnjih 5 su otvorenog tipa. Pitanja se biraju nasumično iz baze od <b>${Q.length}</b> pitanja.</p>
+    <p class="muted">Svaki kviz ima <b>30 pitanja</b> i traje <b>40 minuta</b>: prvih 25 su zaokruživanje (jedan ili više točnih) i redoslijed, a zadnjih 5 su otvorenog tipa. Pitanja se biraju nasumično iz baze od <b>${Q.length}</b> pitanja.</p>
     <label class="small muted">Ime za ljestvicu</label>
     <input type="text" id="nm" value="${esc(name)}" maxlength="30">
   </div>
